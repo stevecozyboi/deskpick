@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DESKPICK · 가성비 데스크셋업 큐레이션</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-2: #efede6;
+      --text: #161615;
+      --muted: #68665f;
+      --line: #dfdcd3;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --green: #059669;
+      --shadow: 0 8px 24px rgba(22, 22, 21, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111214;
+        --surface: #191b1f;
+        --surface-2: #22252b;
+        --text: #f3f2ee;
+        --muted: #9b9a94;
+        --line: #2c2f36;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --amber: #fbbf24;
+        --amber-soft: rgba(251, 191, 36, 0.14);
+        --green: #34d399;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+      min-width: 0;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .bundle-card {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bundle-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .bundle-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bundle-btn {
+      border: none;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .budget-select {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      min-width: 0;
+    }
+
+    .card:active {
+      transform: scale(0.99);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .save-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .save-btn.saved {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .item-name {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .item-one {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .price small {
+      font-family: 'Pretendard', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+
+    .detail-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Detail Sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow);
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pros-cons {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .box strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cta-link {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <span class="brand">DESKPICK // SETUP</span>
+        <span class="badge-note">가성비 데스크셋업·IT 큐레이션</span>
+      </div>
+      <h1>돈 값 제대로 하는 데스크템만 모았어요</h1>
+      <p>광고성 리뷰 말고, 실제로 책상 위에서 체감 확실한 가성비 기기만 가격대·용도별로 정리한 큐레이션 보드예요.</p>
+      <div class="bundle-card">
+        <div>
+          <div class="bundle-title">⚡ 15만 원대 입문 풀셋업 조합 보기</div>
+          <div class="bundle-sub">기계식 키보드 + 무선 마우스 + 모니터 라이트바 + 65W 충전기</div>
+        </div>
+        <button class="bundle-btn" id="bundleBtn">조합만 모아보기</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="제품명, 키워드 검색 (예: 저소음, 65W, 모니터암)" />
+        <select class="budget-select" id="budgetSelect">
+          <option value="all">전체 가격대</option>
+          <option value="50000">5만 원 이하</option>
+          <option value="100000">10만 원 이하</option>
+        </select>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="전체">전체</button>
+        <button class="tab" data-cat="키보드·마우스">키보드·마우스</button>
+        <button class="tab" data-cat="충전·허브">충전·허브</button>
+        <button class="tab" data-cat="조명·거치대">조명·거치대</button>
+        <button class="tab" data-cat="스피커">스피커</button>
+        <button class="tab" data-cat="찜한 목록">★ 찜한 목록</button>
+      </div>
+    </section>
+
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      <strong>쿠팡 파트너스 안내</strong><br />
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 표시 가격은 참고용 시세이며 판매처·할인에 따라 변동될 수 있어요.
+    </footer>
+  </div>
+
+  <div class="backdrop" id="backdrop">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div>
+          <div class="cat-tag" id="sheetCat"></div>
+          <h2 class="item-name" id="sheetTitle" style="font-size:20px;"></h2>
+          <div class="price" id="sheetPrice" style="margin-top:6px;"></div>
+        </div>
+        <button class="close-btn" id="closeSheet" aria-label="닫기">✕</button>
+      </div>
+      <p class="item-one" id="sheetSummary"></p>
+      <div class="pros-cons">
+        <div class="box">
+          <strong>👍 이런 점이 좋아요</strong>
+          <span id="sheetPros"></span>
+        </div>
+        <div class="box">
+          <strong>⚠️ 사기 전 체크할 점</strong>
+          <span id="sheetCons"></span>
+        </div>
+        <div class="box">
+          <strong>🎯 추천 대상</strong>
+          <span id="sheetFit"></span>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="cta-link" id="sheetLink" href="#" target="_blank" rel="noopener noreferrer">쿠팡에서 최저가 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 'aula-f87',
+        cat: '키보드·마우스',
+        name: '독거미 AULA F87 Pro 기계식 키보드',
+        price: 55000,
+        priceLabel: '5만 원대',
+        bundle: true,
+        one: '10만 원 아래에서 타건감·무선 3모드 다 챙긴 국민 가성비 키보드',
+        pros: '가스켓 마운트 구조라 통울림이 적고 도각거리는 타건감이 좋아요. 유선·2.4GHz·블루투스 3모드 모두 지원합니다.',
+        cons: '영문 각인이나 한영 각인 옵션을 구매 전 확인해야 하고, 무게가 묵직해 휴대용보단 거치용에 맞아요.',
+        fit: '입문용이지만 싸구려 느낌 없는 무선 기계식 키보드를 찾는 분',
+        url: 'https://www.coupang.com/np/search?q=AULA+F87+Pro'
+      },
+      {
+        id: 'logitech-g304',
+        cat: '키보드·마우스',
+        name: '로지텍 G304 LIGHTSPEED 무선 마우스',
+        price: 39000,
+        priceLabel: '3~4만 원대',
+        bundle: true,
+        one: '작업·게임 둘 다 무난하게 버티는 스테디셀러 무선 마우스',
+        pros: '지연 없는 LIGHTSPEED 무선 수신기, AA 건전지 하나로 몇 달씩 가는 배터리 효율이 장점이에요.',
+        cons: '충전식이 아니라 AA 건전지가 필요하고, 손이 아주 큰 분에겐 약간 작게 느껴질 수 있어요.',
+        fit: '무선 마우스 첫 입문이나 가성비 게이밍·사무 겸용 찾는 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+G304'
+      },
+      {
+        id: 'xiaomi-lightbar',
+        cat: '조명·거치대',
+        name: '샤오미 미지아 모니터 라이트바',
+        price: 38000,
+        priceLabel: '3~4만 원대',
+        bundle: true,
+        one: '책상 자리 안 차지하고 눈부심만 싹 줄여주는 무선 다이얼 조명',
+        pros: '무선 로터리 다이얼로 밝기·색온도 조절이 직관적이고, 모니터 화면 반사가 거의 없어요.',
+        cons: '전원용 USB-A 포트가 하나 필요하며, 곡률이 큰 커브드 모니터엔 고정이 빡빡할 수 있어요.',
+        fit: '밤에 방 불 끄고 모니터 작업하거나 좁은 책상에 스탠드 둘 자리가 없는 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%83%A4%EC%98%A4%EB%AF%B8+%EB%AA%A8%EB%8B%88%ED%84%B0+%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%B0%94'
+      },
+      {
+        id: 'baseus-65w',
+        cat: '충전·허브',
+        name: '베이스어스 GaN5 Pro 65W 멀티충전기',
+        price: 29000,
+        priceLabel: '2~3만 원대',
+        bundle: true,
+        one: '노트북·폰·이어폰 선 정리를 한 번에 끝내는 3포트 GaN 충전기',
+        pros: 'C타입 2개 + A타입 1개 구성에 발열이 적고 크기가 작아 책상 멀티탭 자리를 확 줄여줘요.',
+        cons: '100W 이상 고출력 게이밍 노트북은 지원이 부족할 수 있고, 고속충전용 C-to-C 케이블은 별도 준비가 좋아요.',
+        fit: '맥북·그램 같은 노트북과 폰을 어댑터 하나로 같이 충전하고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%EC%8A%A4%EC%96%B4%EC%8A%A4+65W+GaN'
+      },
+      {
+        id: 'camel-cma2p',
+        cat: '조명·거치대',
+        name: '카멜마운트 CMA-2P 싱글 모니터암',
+        price: 49000,
+        priceLabel: '4~5만 원대',
+        bundle: false,
+        one: '모니터 스탠드만 치워도 책상이 1.5배 넓어지는 입문용 모니터암',
+        pros: '국내 AS가 편하고 장력 조절이 쉬워 27~32인치 모니터를 안정적으로 잡아줍니다.',
+        cons: '책상 상판 두께나 뒤쪽 프레임 간섭 여부를 구매 전에 꼭 재봐야 해요.',
+        fit: '거북목 예방하고 모니터 아래 공간에 키보드·노트 두고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%B9%B4%EB%A9%9C%EB%A7%88%EC%9A%B4%ED%8A%B8+CMA-2P'
+      },
+      {
+        id: 'ugreen-hub',
+        cat: '충전·허브',
+        name: '유그린(UGREEN) 6-in-1 USB-C 허브',
+        price: 25000,
+        priceLabel: '2만 원대',
+        bundle: false,
+        one: 'HDMI 4K 출력에 PD 충전까지 깔끔하게 묶어주는 알루미늄 허브',
+        pros: '외부 모니터 연결, USB 포트 확장, 100W PD 패스스루 충전을 한 번에 해결해요.',
+        cons: '4K 60Hz 출력을 원하면 구매 옵션에서 60Hz 지원 모델인지 확인이 필요해요.',
+        fit: '맥북이나 C타입 노트북에 모니터·마우스 수신기를 꽂아야 하는 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%9C%A0%EA%B7%B8%EB%A6%B0+6in1+C%ED%83%80%EC%9E%85+%ED%97%88%EB%B8%8C'
+      },
+      {
+        id: 'edifier-mr4',
+        cat: '스피커',
+        name: '에디파이어 MR4 모니터 스피커',
+        price: 89000,
+        priceLabel: '8~9만 원대',
+        bundle: false,
+        one: '10만 원 이하 데스크 스피커 종결자라 불리는 화이트/블랙 스튜디오 디자인',
+        pros: '전면 노브로 볼륨 조절과 헤드폰 연결이 편하고, 깔끔한 디자인 덕분에 데스크테리어 효과가 커요.',
+        cons: '책상 위 좌우 공간을 꽤 차지해서 미니 책상이라면 가로폭을 먼저 확인하는 게 좋아요.',
+        fit: '유튜브·음악·작업할 때 이어폰 벗고 좋은 소리로 듣고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%97%90%EB%94%94%ED%8C%8C%EC%9D%B4%EC%96%B4+MR4'
+      }
+    ];
+
+    let activeCat = '전체';
+    let onlyBundle = false;
+    const grid = document.getElementById('grid');
+    const searchInput = document.getElementById('searchInput');
+    const budgetSelect = document.getElementById('budgetSelect');
+    const bundleBtn = document.getElementById('bundleBtn');
+    const backdrop = document.getElementById('backdrop');
+
+    function isSaved(id) {
+      return localStorage.getItem('pick_' + id) === '1';
+    }
+
+    function toggleSave(id, e) {
+      e.stopPropagation();
+      const next = !isSaved(id);
+      if (next) localStorage.setItem('pick_' + id, '1');
+      else localStorage.removeItem('pick_' + id);
+      showToast(next ? '찜한 목록에 담았어요' : '찜한 목록에서 뺐어요');
+      render();
+    }
+
+    function iconSvg(cat) {
+      const common = 'width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+      if (cat === '키보드·마우스') return `<svg ${common}><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>`;
+      if (cat === '충전·허브') return `<svg ${common}><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>`;
+      if (cat === '조명·거치대') return `<svg ${common}><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>`;
+      return `<svg ${common}><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="7" r="1.2"/></svg>`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function openSheet(item) {
+      document.getElementById('sheetCat').textContent = item.cat;
+      document.getElementById('sheetTitle').textContent = item.name;
+      document.getElementById('sheetPrice').innerHTML = `${item.priceLabel}<small>참고 시세</small>`;
+      document.getElementById('sheetSummary').textContent = item.one;
+      document.getElementById('sheetPros').textContent = item.pros;
+      document.getElementById('sheetCons').textContent = item.cons;
+      document.getElementById('sheetFit').textContent = item.fit;
+      document.getElementById('sheetLink').href = item.url;
+      backdrop.classList.add('open');
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const maxPrice = budgetSelect.value === 'all' ? Infinity : Number(budgetSelect.value);
+
+      const list = ITEMS.filter(item => {
+        if (onlyBundle && !item.bundle) return false;
+        if (activeCat === '찜한 목록' && !isSaved(item.id)) return false;
+        if (activeCat !== '전체' && activeCat !== '찜한 목록' && item.cat !== activeCat) return false;
+        if (item.price > maxPrice) return false;
+        if (q) {
+          const hay = (item.name + ' ' + item.one + ' ' + item.pros + ' ' + item.cat).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = '';
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">조건에 맞는 제품이 없어요. 필터를 조금 풀어볼까요?</div>';
+        return;
+      }
+
+      list.forEach(item => {
+        const saved = isSaved(item.id);
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="thumb">${iconSvg(item.cat)}</div>
+            <button class="save-btn ${saved ? 'saved' : ''}">${saved ? '★ 찜함' : '☆ 찜하기'}</button>
+          </div>
+          <div>
+            <div class="cat-tag">${item.cat}${item.bundle ? ' · 입문조합' : ''}</div>
+            <h3 class="item-name">${item.name}</h3>
+          </div>
+          <p class="item-one">${item.one}</p>
+          <div class="card-foot">
+            <span class="price">${item.priceLabel}<small>참고 시세</small></span>
+            <span class="detail-hint">장단점 보기 →</span>
+          </div>
+        `;
+        card.querySelector('.save-btn').addEventListener('click', (e) => toggleSave(item.id, e));
+        card.addEventListener('click', () => openSheet(item));
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      onlyBundle = false;
+      bundleBtn.textContent = '조합만 모아보기';
+      render();
+    });
+
+    bundleBtn.addEventListener('click', () => {
+      onlyBundle = !onlyBundle;
+      bundleBtn.textContent = onlyBundle ? '전체 보기' : '조합만 모아보기';
+      if (onlyBundle) {
+        activeCat = '전체';
+        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.cat === '전체'));
+      }
+      render();
+    });
+
+    searchInput.addEventListener('input', render);
+    budgetSelect.addEventListener('change', render);
+    document.getElementById('closeSheet').addEventListener('click', () => backdrop.classList.remove('open'));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+
+    render();
+  </script>
+</body>
+</html>
