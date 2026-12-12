@@ -361,9 +361,8 @@
 
   <section class="matched" id="matched" aria-live="polite"></section>
 
-    <aside class="ad-slot" data-ad-slot="calc-rect" aria-label="광고 영역">
-<span>AD SLOT · calc-rect</span>
-  </aside>
+    <!-- 광고 코드 삽입 위치: calc-rect (애드센스·애드핏 승인 후 스크립트 붙이기) -->
+  <aside class="ad-slot" data-ad-slot="calc-rect" aria-label="광고 영역"><span>AD</span></aside>
 
 
   <section class="explain card">
@@ -426,9 +425,8 @@
     <p class="src">출처: 모두의카드 누리집(korea-pass.kr) 환급 기준 안내, 국토교통부·대도시권광역교통위원회 2026년 제도 변경 보도자료, 국세청 연말정산 안내(월세액 세액공제). 2026년 12월 13일 확인.</p>
   </section>
 
-    <aside class="ad-slot" data-ad-slot="calc-bottom" aria-label="광고 영역">
-<span>AD SLOT · calc-bottom</span>
-  </aside>
+    <!-- 광고 코드 삽입 위치: calc-bottom (애드센스·애드핏 승인 후 스크립트 붙이기) -->
+  <aside class="ad-slot" data-ad-slot="calc-bottom" aria-label="광고 영역"><span>AD</span></aside>
 
 
   <footer class="sitefoot">
@@ -595,7 +593,7 @@
       'h-tempur-neckpillow', 'h-jespa-eyemassager', 'l-hanil-dryer', 'l-winix-dehumidifier', 'l-roborock-qrevo'
     ];
 
-    function greedy(budget, exclude, max) {
+    function greedy(budget, exclude, max, minPrice) {
       const out = [];
       let rem = budget;
       for (const id of PRIORITY) {
@@ -603,6 +601,7 @@
         if (exclude.has(id)) continue;
         const it = byId[id];
         if (!it) continue;
+        if (minPrice && it.price <= minPrice) continue;
         if (it.price <= rem) { out.push(it); rem -= it.price; }
       }
       return out;
@@ -634,7 +633,7 @@
       }
 
       const excl = new Set(a.map(i => i.id));
-      const b = greedy(annual, excl, 3).filter(it => monthly <= 0 || it.price > monthly);
+      const b = greedy(annual, excl, 3, monthly);
       if (b.length && annual >= 60000) {
         h += '<div class="mgroup"><h3>1년 모으면 <span>' + won(annual) + '원</span> — 이건 그때</h3><div class="item-grid">' + b.map(card).join('') + '</div></div>';
       }
