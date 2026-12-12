@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 네이버(Yeti), 구글, 다음 모두 허용
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://stevecozyboi.github.io/deskpick/sitemap.xml
