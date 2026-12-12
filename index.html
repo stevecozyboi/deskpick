@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DESKPICK · 가성비 데스크셋업 큐레이션</title>
+  <title>DESKPICK · 프리미엄 데스크셋업 큐레이션</title>
   <style>
     :root {
       --bg: #f6f5f1;
@@ -17,6 +17,7 @@
       --amber: #d97706;
       --amber-soft: rgba(217, 119, 6, 0.12);
       --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
       --shadow: 0 8px 24px rgba(22, 22, 21, 0.06);
     }
     @media (prefers-color-scheme: dark) {
@@ -32,6 +33,7 @@
         --amber: #fbbf24;
         --amber-soft: rgba(251, 191, 36, 0.14);
         --green: #34d399;
+        --green-soft: rgba(52, 211, 153, 0.14);
         --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       }
     }
@@ -51,7 +53,7 @@
     }
 
     .wrap {
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
       min-width: 0;
@@ -120,6 +122,9 @@
       gap: 12px;
       flex-wrap: wrap;
     }
+    .bundle-card + .bundle-card { margin-top: 10px; }
+
+    .bundle-copy { min-width: 0; }
 
     .bundle-title {
       font-size: 13px;
@@ -130,10 +135,17 @@
     .bundle-sub {
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .bundle-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .bundle-btn {
-      border: none;
+      border: 1px solid var(--text);
       background: var(--text);
       color: var(--bg);
       font-size: 12px;
@@ -142,6 +154,12 @@
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .bundle-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
     .controls {
@@ -159,7 +177,7 @@
     }
 
     .search-input {
-      flex: 1 1 200px;
+      flex: 1 1 220px;
       min-width: 0;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -182,6 +200,7 @@
       font-size: 13px;
       color: var(--text);
       outline: none;
+      max-width: 100%;
     }
 
     .tabs {
@@ -213,9 +232,15 @@
       color: #ffffff;
     }
 
+    .result-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 2px 10px;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
       gap: 12px;
       min-width: 0;
     }
@@ -280,8 +305,43 @@
       letter-spacing: 0.02em;
     }
 
+    .chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+
+    .chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .chip.hot {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .chip.premium {
+      color: var(--green);
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .chip.entry {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .item-name {
-      margin: 2px 0 0;
+      margin: 6px 0 0;
       font-size: 16px;
       font-weight: 700;
       line-height: 1.35;
@@ -308,6 +368,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 15px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .price small {
@@ -322,6 +383,7 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
+      white-space: nowrap;
     }
 
     .empty {
@@ -345,6 +407,8 @@
       line-height: 1.6;
       color: var(--muted);
     }
+
+    footer p { margin: 6px 0 0; }
 
     /* Detail Sheet */
     .backdrop {
@@ -451,44 +515,67 @@
   <div class="wrap">
     <header class="hero">
       <div class="brand-row">
-        <span class="brand">DESKPICK // SETUP</span>
-        <span class="badge-note">가성비 데스크셋업·IT 큐레이션</span>
+        <span class="brand">DESKPICK // PRO SETUP</span>
+        <span class="badge-note" id="countNote">고가·베스트셀러 큐레이션</span>
       </div>
-      <h1>돈 값 제대로 하는 데스크템만 모았어요</h1>
-      <p>광고성 리뷰 말고, 실제로 책상 위에서 체감 확실한 가성비 기기만 가격대·용도별로 정리한 큐레이션 보드예요.</p>
+      <h1>잘 팔리는 것 중에서, 값어치 확실한 데스크템</h1>
+      <p>4K 모니터부터 썬더볼트 독·체어·마이크까지, 실제로 책상 위에서 체감이 큰 인기 제품만 가격대·용도별로 모았어요. 표시 가격은 참고 시세예요.</p>
+
       <div class="bundle-card">
-        <div>
-          <div class="bundle-title">⚡ 15만 원대 입문 풀셋업 조합 보기</div>
-          <div class="bundle-sub">기계식 키보드 + 무선 마우스 + 모니터 라이트바 + 65W 충전기</div>
+        <div class="bundle-copy">
+          <div class="bundle-title">🏆 프리미엄 작업실 풀셋업 조합</div>
+          <div class="bundle-sub">4K 모니터 + 모니터암 + 체어 + 썬더볼트 독 + MX 입력기기 + 라이트바 · 7종 <b class="set-sum" data-sum="premium"></b></div>
         </div>
-        <button class="bundle-btn" id="bundleBtn">조합만 모아보기</button>
+        <div class="bundle-actions">
+          <button class="bundle-btn" data-set="premium">조합만 보기</button>
+        </div>
+      </div>
+
+      <div class="bundle-card">
+        <div class="bundle-copy">
+          <div class="bundle-title">⚡ 입문 풀셋업 조합</div>
+          <div class="bundle-sub">기계식 키보드 + 무선 마우스 + 모니터 라이트바 + 65W 충전기 · 4종 <b class="set-sum" data-sum="entry"></b></div>
+        </div>
+        <div class="bundle-actions">
+          <button class="bundle-btn" data-set="entry">조합만 보기</button>
+        </div>
       </div>
     </header>
 
     <section class="controls">
       <div class="search-row">
-        <input class="search-input" id="searchInput" type="search" placeholder="제품명, 키워드 검색 (예: 저소음, 65W, 모니터암)" />
+        <input class="search-input" id="searchInput" type="search" placeholder="제품명·키워드 검색 (예: 4K, 썬더볼트, 무선, 체어)" />
         <select class="budget-select" id="budgetSelect">
           <option value="all">전체 가격대</option>
-          <option value="50000">5만 원 이하</option>
-          <option value="100000">10만 원 이하</option>
+          <option value="under10">10만 원 이하</option>
+          <option value="10to30">10만~30만 원</option>
+          <option value="over30">30만 원 이상</option>
+        </select>
+        <select class="budget-select" id="sortSelect">
+          <option value="pick">추천·인기순</option>
+          <option value="priceDesc">가격 높은순</option>
+          <option value="priceAsc">가격 낮은순</option>
         </select>
       </div>
       <div class="tabs" id="tabs">
         <button class="tab active" data-cat="전체">전체</button>
+        <button class="tab" data-cat="모니터·암">모니터·암</button>
         <button class="tab" data-cat="키보드·마우스">키보드·마우스</button>
-        <button class="tab" data-cat="충전·허브">충전·허브</button>
-        <button class="tab" data-cat="조명·거치대">조명·거치대</button>
-        <button class="tab" data-cat="스피커">스피커</button>
+        <button class="tab" data-cat="체어·데스크">체어·데스크</button>
+        <button class="tab" data-cat="독·충전">독·충전</button>
+        <button class="tab" data-cat="오디오·조명">오디오·조명</button>
         <button class="tab" data-cat="찜한 목록">★ 찜한 목록</button>
       </div>
     </section>
+
+    <p class="result-line" id="resultLine"></p>
 
     <main class="grid" id="grid"></main>
 
     <footer>
       <strong>쿠팡 파트너스 안내</strong><br />
-      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 표시 가격은 참고용 시세이며 판매처·할인에 따라 변동될 수 있어요.
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 표시 가격은 참고용 시세이며 판매처·할인·구성(옵션)에 따라 변동될 수 있어요.
+      <p>고가 장비일수록 판매처별 가격 차이가 커요. 구매 전 최저가와 무상 AS 기간을 꼭 확인하세요.</p>
     </footer>
   </div>
 
@@ -499,6 +586,7 @@
           <div class="cat-tag" id="sheetCat"></div>
           <h2 class="item-name" id="sheetTitle" style="font-size:20px;"></h2>
           <div class="price" id="sheetPrice" style="margin-top:6px;"></div>
+          <div class="chips" id="sheetChips"></div>
         </div>
         <button class="close-btn" id="closeSheet" aria-label="닫기">✕</button>
       </div>
@@ -526,107 +614,375 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const SETS = {
+      premium: {
+        label: '프리미엄 셋업',
+        ids: ['m-dell-u2723qe', 'm-ergotron-lx', 'c-sidiz-t50', 'd-caldigit-ts4', 'k-mxkeyss', 'k-mxmaster3s', 'a-benq-halo']
+      },
+      entry: {
+        label: '입문 셋업',
+        ids: ['k-aula-f87', 'k-logitech-g304', 'a-xiaomi-lightbar', 'd-baseus-65w']
+      }
+    };
+
     const ITEMS = [
+      /* ── 모니터·암 ───────────────────────────────────── */
       {
-        id: 'aula-f87',
-        cat: '키보드·마우스',
-        name: '독거미 AULA F87 Pro 기계식 키보드',
-        price: 55000,
-        priceLabel: '5만 원대',
-        bundle: true,
-        one: '10만 원 아래에서 타건감·무선 3모드 다 챙긴 국민 가성비 키보드',
-        pros: '가스켓 마운트 구조라 통울림이 적고 도각거리는 타건감이 좋아요. 유선·2.4GHz·블루투스 3모드 모두 지원합니다.',
-        cons: '영문 각인이나 한영 각인 옵션을 구매 전 확인해야 하고, 무게가 묵직해 휴대용보단 거치용에 맞아요.',
-        fit: '입문용이지만 싸구려 느낌 없는 무선 기계식 키보드를 찾는 분',
-        url: 'https://www.coupang.com/np/search?q=AULA+F87+Pro'
+        id: 'm-lg27gp850',
+        cat: '모니터·암',
+        name: 'LG 울트라기어 27GP850',
+        price: 399000,
+        hot: true,
+        sets: [],
+        tags: ['27인치', 'QHD', '165Hz', '게이밍', '나노IPS', 'lg'],
+        one: 'QHD 165Hz 나노 IPS — 게임과 작업을 한 화면에서 끝내는 27인치 인기 1군',
+        pros: '고주사율에 1ms 응답이라 게임이 부드럽고, 나노 IPS 패널이라 색이 진하고 시야각이 넓어요. 게임용 싱크와 USB 허브도 기본으로 들어갑니다.',
+        cons: '스탠드가 크고 무거워 책상 깊이가 좁으면 모니터암을 같이 쓰는 게 좋아요. 4K가 아니라 문서 텍스트 선명도는 QHD 수준입니다.',
+        fit: '게임도 하고 문서·영상 작업도 같은 모니터로 하려는 분',
+        url: 'https://www.coupang.com/np/search?q=LG%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%EA%B8%B0%EC%96%B4%2027GP850'
       },
       {
-        id: 'logitech-g304',
-        cat: '키보드·마우스',
-        name: '로지텍 G304 LIGHTSPEED 무선 마우스',
-        price: 39000,
-        priceLabel: '3~4만 원대',
-        bundle: true,
-        one: '작업·게임 둘 다 무난하게 버티는 스테디셀러 무선 마우스',
-        pros: '지연 없는 LIGHTSPEED 무선 수신기, AA 건전지 하나로 몇 달씩 가는 배터리 효율이 장점이에요.',
-        cons: '충전식이 아니라 AA 건전지가 필요하고, 손이 아주 큰 분에겐 약간 작게 느껴질 수 있어요.',
-        fit: '무선 마우스 첫 입문이나 가성비 게이밍·사무 겸용 찾는 분',
-        url: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D+G304'
+        id: 'm-lg32un650',
+        cat: '모니터·암',
+        name: 'LG 32UN650 4K 모니터',
+        price: 449000,
+        hot: true,
+        sets: [],
+        tags: ['32인치', '4K', 'IPS', 'HDR', 'lg', '문서', '재택'],
+        one: '32인치 4K IPS — 넓고 선명해서 재택·문서 작업의 표준이 되는 대화면',
+        pros: '4K 해상도에 색재현이 좋아 사진·영상 편집에도 무난하고, 높낮이·피벗 조절 스탠드가 기본 제공돼요. 32인치라 창 두 개를 나란히 놓고 쓰기 편합니다.',
+        cons: '주사율이 60Hz라 고주사율 게임에는 맞지 않고, 32인치 4K는 글자가 작아 배율 조정이 필요해요.',
+        fit: '코딩·문서·편집처럼 화면 면적이 곧 생산성인 작업을 하는 분',
+        url: 'https://www.coupang.com/np/search?q=LG%2032UN650%204K'
       },
       {
-        id: 'xiaomi-lightbar',
-        cat: '조명·거치대',
-        name: '샤오미 미지아 모니터 라이트바',
-        price: 38000,
-        priceLabel: '3~4만 원대',
-        bundle: true,
-        one: '책상 자리 안 차지하고 눈부심만 싹 줄여주는 무선 다이얼 조명',
-        pros: '무선 로터리 다이얼로 밝기·색온도 조절이 직관적이고, 모니터 화면 반사가 거의 없어요.',
-        cons: '전원용 USB-A 포트가 하나 필요하며, 곡률이 큰 커브드 모니터엔 고정이 빡빡할 수 있어요.',
-        fit: '밤에 방 불 끄고 모니터 작업하거나 좁은 책상에 스탠드 둘 자리가 없는 분',
-        url: 'https://www.coupang.com/np/search?q=%EC%83%A4%EC%98%A4%EB%AF%B8+%EB%AA%A8%EB%8B%88%ED%84%B0+%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%B0%94'
+        id: 'm-dell-u2723qe',
+        cat: '모니터·암',
+        name: '델 울트라샤프 U2723QE',
+        price: 649000,
+        sets: ['premium'],
+        tags: ['27인치', '4K', 'USB-C', '허브', 'IPS Black', 'dell', '노트북'],
+        one: 'USB-C 한 케이블로 노트북 충전·랜·USB까지 — 27인치 4K 사무용 명기',
+        pros: '내장 허브(RJ45·USB-A/C)와 노트북 충전을 한 케이블로 해결하고, IPS Black 패널이라 어두운 화면의 계조가 깊어요. 델의 무결점·AS 정책도 강점입니다.',
+        cons: '60만 원대 후반의 높은 가격, 60Hz라 게이밍 기능은 없어요. 허브 성능을 다 쓰려면 케이블 품질을 가려야 합니다.',
+        fit: '맥북·노트북을 케이블 하나로 붙여 쓰는 재택·사무 사용자',
+        url: 'https://www.coupang.com/np/search?q=%EB%8D%B8%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%EC%83%A4%ED%94%84%20U2723QE'
       },
       {
-        id: 'baseus-65w',
-        cat: '충전·허브',
-        name: '베이스어스 GaN5 Pro 65W 멀티충전기',
-        price: 29000,
-        priceLabel: '2~3만 원대',
-        bundle: true,
-        one: '노트북·폰·이어폰 선 정리를 한 번에 끝내는 3포트 GaN 충전기',
-        pros: 'C타입 2개 + A타입 1개 구성에 발열이 적고 크기가 작아 책상 멀티탭 자리를 확 줄여줘요.',
-        cons: '100W 이상 고출력 게이밍 노트북은 지원이 부족할 수 있고, 고속충전용 C-to-C 케이블은 별도 준비가 좋아요.',
-        fit: '맥북·그램 같은 노트북과 폰을 어댑터 하나로 같이 충전하고 싶은 분',
-        url: 'https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%EC%8A%A4%EC%96%B4%EC%8A%A4+65W+GaN'
+        id: 'm-samsung-m7',
+        cat: '모니터·암',
+        name: '삼성 스마트모니터 M7 43인치',
+        price: 449000,
+        sets: [],
+        tags: ['43인치', '4K', '스마트TV', '넷플릭스', '덱스', '삼성'],
+        one: '43인치 4K에 스마트TV 기능까지 — 방 하나에 TV와 모니터를 동시에',
+        pros: 'OTT 앱이 내장돼 리모컨으로 영상을 보고, 무선 덱스로 폰 화면을 띄울 수 있어요. 큰 화면 하나로 TV와 작업 화면을 겸할 수 있습니다.',
+        cons: '43인치 4K는 픽셀 밀도가 낮아 가까이서 보면 텍스트가 거칠고, 스탠드가 얕아 책상 앞쪽을 넓게 차지해요.',
+        fit: '원룸에서 TV와 모니터를 하나로 합치고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%82%BC%EC%84%B1%20%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%AA%A8%EB%8B%88%ED%84%B0%20M7%2043%EC%9D%B8%EC%B9%98'
       },
       {
-        id: 'camel-cma2p',
-        cat: '조명·거치대',
+        id: 'm-ergotron-lx',
+        cat: '모니터·암',
+        name: '어고트론 LX 데스크 마운트',
+        price: 359000,
+        sets: ['premium'],
+        tags: ['모니터암', '거치대', '프리미엄', '어고트론'],
+        one: '10년 써도 흔들림 없는 — 프리미엄 모니터암의 기준',
+        pros: '스프링 장력이 부드럽고 상하·좌우 이동이 한 손으로 됩니다. 알루미늄 마감과 케이블 정리 커버까지 완성도가 높아 책상이 확 정돈돼 보여요.',
+        cons: '국산 입문 암의 6~7배 가격이고, 상판 두께와 뒤쪽 프레임 간섭을 꼭 확인해야 해요. 초광각 모니터는 별도 모델 확인이 필요합니다.',
+        fit: '모니터 위치를 자주 바꾸고 책상 위 공간을 극한까지 쓰고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%96%B4%EA%B3%A0%ED%8A%B8%EB%A1%A0%20LX%20%EB%8D%B0%EC%8A%A4%ED%81%AC%20%EB%A7%88%EC%9A%B4%ED%8A%B8'
+      },
+      {
+        id: 'm-camel-cma2p',
+        cat: '모니터·암',
         name: '카멜마운트 CMA-2P 싱글 모니터암',
         price: 49000,
-        priceLabel: '4~5만 원대',
-        bundle: false,
+        sets: [],
+        tags: ['모니터암', '거치대', '입문', '가성비', '카멜'],
         one: '모니터 스탠드만 치워도 책상이 1.5배 넓어지는 입문용 모니터암',
         pros: '국내 AS가 편하고 장력 조절이 쉬워 27~32인치 모니터를 안정적으로 잡아줍니다.',
         cons: '책상 상판 두께나 뒤쪽 프레임 간섭 여부를 구매 전에 꼭 재봐야 해요.',
         fit: '거북목 예방하고 모니터 아래 공간에 키보드·노트 두고 싶은 분',
-        url: 'https://www.coupang.com/np/search?q=%EC%B9%B4%EB%A9%9C%EB%A7%88%EC%9A%B4%ED%8A%B8+CMA-2P'
+        url: 'https://www.coupang.com/np/search?q=%EC%B9%B4%EB%A9%9C%EB%A7%88%EC%9A%B4%ED%8A%B8%20CMA-2P'
+      },
+
+      /* ── 키보드·마우스 ───────────────────────────────── */
+      {
+        id: 'k-mxmaster3s',
+        cat: '키보드·마우스',
+        name: '로지텍 MX Master 3S 무선 마우스',
+        price: 139000,
+        hot: true,
+        sets: ['premium'],
+        tags: ['무선', '마우스', '8K DPI', '무소음', '로지텍', '사무'],
+        one: '8K DPI·무소음 클릭·초고속 휠 — 사무용 무선 마우스의 정점',
+        pros: 'MagSpeed 전자식 휠로 긴 문서 스크롤이 정밀하고, 8,000 DPI 센서라 유리 위에서도 잘 움직여요. 3대 기기 전환과 앱별 버튼 설정이 강력합니다.',
+        cons: '141g으로 묵직해 가벼운 마우스에 익숙하면 적응이 필요하고, 게이밍용 초경량 마우스는 아닙니다.',
+        fit: '하루 몇 시간씩 엑셀·문서·디자인 작업을 하는 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D%20MX%20Master%203S'
       },
       {
-        id: 'ugreen-hub',
-        cat: '충전·허브',
+        id: 'k-mxkeyss',
+        cat: '키보드·마우스',
+        name: '로지텍 MX Keys S 무선 키보드',
+        price: 139000,
+        sets: ['premium'],
+        tags: ['무선', '키보드', '백라이트', '멀티페어링', '로지텍', '사무'],
+        one: '백라이트·멀티페어링·풀배열 — 사무용 무선 키보드의 표준',
+        pros: '손가락 모양으로 살짝 오목한 키캡에 타건이 조용하고, 반복 작업을 자동화하는 스마트 액션이 편해요. 3대 기기 전환과 긴 배터리 시간도 장점.',
+        cons: '기계식 타건감을 좋아하면 심심하고, 키캡 교체 같은 커스텀은 할 수 없어요.',
+        fit: '노트북과 데스크탑을 오가며 조용한 사무 환경을 원하는 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D%20MX%20Keys%20S'
+      },
+      {
+        id: 'k-keychron-q1pro',
+        cat: '키보드·마우스',
+        name: '키크론 Q1 Pro 알루미늄 커스텀 키보드',
+        price: 229000,
+        sets: [],
+        tags: ['기계식', '커스텀', '핫스왑', '알루미늄', '무선', '키크론', '75%'],
+        one: '알루미늄 75% 배열·핫스왑·무선까지 — 커스텀 입문의 끝판',
+        pros: 'CNC 알루미늄 보디에 가스켓 마운트라 소리가 단단하고, 핫스왑 소켓이라 스위치를 납땜 없이 바꿀 수 있어요. 키맵까지 소프트웨어로 바꿀 수 있습니다.',
+        cons: '1.6kg대라 휴대는 어렵고, 기본 스위치·키캡 취향 차이 때문에 추가 지출이 생기기 쉬워요.',
+        fit: '키보드 소리와 타건을 취향대로 다듬고 싶은 커스텀 입문자',
+        url: 'https://www.coupang.com/np/search?q=%ED%82%A4%ED%81%AC%EB%A1%A0%20Q1%20Pro'
+      },
+      {
+        id: 'k-aula-f87',
+        cat: '키보드·마우스',
+        name: '독거미 AULA F87 Pro 기계식 키보드',
+        price: 55000,
+        hot: true,
+        sets: ['entry'],
+        tags: ['기계식', '가성비', '무선', '3모드', '가스켓', '독거미'],
+        one: '10만 원 아래에서 타건감·무선 3모드 다 챙긴 국민 가성비 키보드',
+        pros: '가스켓 마운트 구조라 통울림이 적고 도각거리는 타건감이 좋아요. 유선·2.4GHz·블루투스 3모드 모두 지원합니다.',
+        cons: '영문 각인이나 한영 각인 옵션을 구매 전 확인해야 하고, 무게가 묵직해 휴대용보단 거치용에 맞아요.',
+        fit: '입문용이지만 싸구려 느낌 없는 무선 기계식 키보드를 찾는 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%8F%85%EA%B1%B0%EB%AF%B8%20AULA%20F87%20Pro'
+      },
+      {
+        id: 'k-logitech-g304',
+        cat: '키보드·마우스',
+        name: '로지텍 G304 LIGHTSPEED 무선 마우스',
+        price: 39000,
+        hot: true,
+        sets: ['entry'],
+        tags: ['무선', '마우스', '가성비', '게이밍', '로지텍'],
+        one: '작업·게임 둘 다 무난하게 버티는 스테디셀러 무선 마우스',
+        pros: '지연 없는 LIGHTSPEED 무선 수신기, AA 건전지 하나로 몇 달씩 가는 배터리 효율이 장점이에요.',
+        cons: '충전식이 아니라 AA 건전지가 필요하고, 손이 아주 큰 분에겐 약간 작게 느껴질 수 있어요.',
+        fit: '무선 마우스 첫 입문이나 가성비 게이밍·사무 겸용 찾는 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EC%A7%80%ED%85%8D%20G304'
+      },
+      {
+        id: 'k-elgato-streamdeck',
+        cat: '키보드·마우스',
+        name: '엘가토 Stream Deck MK.2',
+        price: 219000,
+        sets: [],
+        tags: ['스트리밍', '매크로', '버튼', '엘가토', '방송', '회의'],
+        one: '물리 버튼 15개로 방송·회의·매크로를 원터치 — 크리에이터 필수템',
+        pros: '버튼마다 아이콘이 보이는 LCD라 헷갈리지 않고, 앱·단축키·장면 전환을 한 번에 실행할 수 있어요. 플러그인이 많아 회의·음악·개발 단축키로도 확장됩니다.',
+        cons: '버튼을 직접 설정해야 쓸모가 생기고, 다기능으로 쓰면 15키가 부족할 수 있어요(대형 모델 별도).',
+        fit: '스트리밍·화상회의·반복 업무를 물리 버튼으로 만들고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%97%98%EA%B0%80%ED%86%A0%20Stream%20Deck%20MK.2'
+      },
+
+      /* ── 체어·데스크 ─────────────────────────────────── */
+      {
+        id: 'c-sidiz-t50',
+        cat: '체어·데스크',
+        name: '시디즈 T50 인체공학 의자',
+        price: 499000,
+        hot: true,
+        sets: ['premium'],
+        tags: ['의자', '체어', '인체공학', '메쉬', '시디즈', '허리'],
+        one: '국내 사무의자 판매 1위 클래스 — 허리 지지가 확실한 인체공학 체어',
+        pros: '요추 지지대와 팔걸이·시트 깊이 조절이 세밀해서 장시간 앉아도 허리가 덜 아파요. 국내 AS와 긴 보증 기간도 안심되는 부분입니다.',
+        cons: '50만 원대 가격이 부담이고, 조립이 필요해요. 메쉬 시트는 통풍은 좋지만 푹신한 쿠션감은 덜합니다.',
+        fit: '하루 8시간 이상 앉아 일해서 허리·어깨 관리가 필요한 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%8B%9C%EB%94%94%EC%A6%88%20T50%20%EC%9D%98%EC%9E%90'
+      },
+      {
+        id: 'c-desker-motion',
+        cat: '체어·데스크',
+        name: '데스커 모션데스크 1200',
+        price: 449000,
+        sets: [],
+        tags: ['책상', '모션데스크', '높이조절', '스탠딩', '데스커'],
+        one: '전동 높이조절로 서서 일하기까지 — 책상 자체를 업그레이드',
+        pros: '전동 리프트에 메모리 버튼이 있어 앉기·서기 전환이 간단하고, 1200 폭에 케이블 정리와 모니터암 장착이 쉬운 상판이에요.',
+        cons: '조립에 시간이 들고, 저가 모델은 상판 흔들림과 모터 소음을 확인해야 해요. 1600 폭이 필요하면 예산이 더 듭니다.',
+        fit: '허리 부담을 줄이고 재택 근무 환경을 제대로 만들려는 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%8D%B0%EC%8A%A4%EC%BB%A4%20%EB%AA%A8%EC%85%98%EB%8D%B0%EC%8A%A4%ED%81%AC%201200'
+      },
+
+      /* ── 독·충전 ─────────────────────────────────────── */
+      {
+        id: 'd-caldigit-ts4',
+        cat: '독·충전',
+        name: 'CalDigit TS4 썬더볼트 4 독',
+        price: 549000,
+        sets: ['premium'],
+        tags: ['썬더볼트', '독', '허브', 'USB-C', '맥북', '칼디짓'],
+        one: '썬더볼트 4 독의 끝판왕 — 18개 포트로 책상 케이블을 한 줄로',
+        pros: '노트북 충전과 18개 포트(유선랜·SD·디스플레이포트·오디오 등)를 한 케이블로 정리하고, 디스플레이 여러 대를 물릴 수 있어요. 맥·윈도우 모두 호환됩니다.',
+        cons: '50만 원대 후반의 가격이 부담이고 발열이 있어 통풍 자리가 필요해요. 썬더볼트가 아닌 구형 USB-C 기기에는 과투자입니다.',
+        fit: '맥북에 모니터 2대·오디오·유선랜까지 붙여 쓰는 헤비 사용자',
+        url: 'https://www.coupang.com/np/search?q=CalDigit%20TS4%20%EC%8D%AC%EB%8D%94%EB%B3%BC%ED%8A%B84%20%EB%8F%85'
+      },
+      {
+        id: 'd-anker-140w',
+        cat: '독·충전',
+        name: '앤커 프라임 140W GaN 충전기',
+        price: 129000,
+        sets: [],
+        tags: ['충전기', '140W', 'GaN', 'PD 3.1', '앤커', '맥북'],
+        one: '140W 3포트 GaN — 노트북 충전기를 하나로 합치는 초고출력 충전기',
+        pros: 'USB-C 3포트 합산 140W로 16인치 맥북 프로도 고속 충전되고, 화면에 출력 상태가 표시돼요. 크기가 작아 멀티탭이 깔끔해집니다.',
+        cons: '10만 원대 중반의 가격이고, 140W 풀 출력은 PD 3.1 지원 케이블을 따로 써야 해요.',
+        fit: '노트북·태블릿·폰 충전기를 하나로 정리하려는 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%95%A4%EC%BB%A4%20%ED%94%84%EB%9D%BC%EC%9E%84%20140W%20GaN%20%EC%B6%A9%EC%A0%84%EA%B8%B0'
+      },
+      {
+        id: 'd-ugreen-hub',
+        cat: '독·충전',
         name: '유그린(UGREEN) 6-in-1 USB-C 허브',
         price: 25000,
-        priceLabel: '2만 원대',
-        bundle: false,
+        sets: [],
+        tags: ['허브', 'USB-C', 'HDMI', '4K', '유그린', '가성비'],
         one: 'HDMI 4K 출력에 PD 충전까지 깔끔하게 묶어주는 알루미늄 허브',
-        pros: '외부 모니터 연결, USB 포트 확장, 100W PD 패스스루 충전을 한 번에 해결해요.',
+        pros: '외부 모니터 연결, USB 포트 확장, PD 패스스루 충전을 한 번에 해결해요.',
         cons: '4K 60Hz 출력을 원하면 구매 옵션에서 60Hz 지원 모델인지 확인이 필요해요.',
         fit: '맥북이나 C타입 노트북에 모니터·마우스 수신기를 꽂아야 하는 분',
-        url: 'https://www.coupang.com/np/search?q=%EC%9C%A0%EA%B7%B8%EB%A6%B0+6in1+C%ED%83%80%EC%9E%85+%ED%97%88%EB%B8%8C'
+        url: 'https://www.coupang.com/np/search?q=%EC%9C%A0%EA%B7%B8%EB%A6%B0%206in1%20C%ED%83%80%EC%9E%85%20%ED%97%88%EB%B8%8C'
       },
       {
-        id: 'edifier-mr4',
-        cat: '스피커',
+        id: 'd-baseus-65w',
+        cat: '독·충전',
+        name: '베이스어스 GaN5 Pro 65W 멀티충전기',
+        price: 29000,
+        sets: ['entry'],
+        tags: ['충전기', '65W', 'GaN', '3포트', '베이스어스', '가성비'],
+        one: '노트북·폰·이어폰 선 정리를 한 번에 끝내는 3포트 GaN 충전기',
+        pros: 'C타입 2개 + A타입 1개 구성에 발열이 적고 크기가 작아 책상 멀티탭 자리를 확 줄여줘요.',
+        cons: '100W 이상 고출력 게이밍 노트북은 지원이 부족할 수 있고, 고속충전용 C-to-C 케이블은 별도 준비가 좋아요.',
+        fit: '맥북·그램 같은 노트북과 폰을 어댑터 하나로 같이 충전하고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%EC%8A%A4%EC%96%B4%EC%8A%A4%2065W%20GaN'
+      },
+
+      /* ── 오디오·조명 ─────────────────────────────────── */
+      {
+        id: 'a-audioengine-a2plus',
+        cat: '오디오·조명',
+        name: '오디오엔진 A2+ Wireless 스피커',
+        price: 399000,
+        sets: [],
+        tags: ['스피커', '북셀프', '블루투스', '하이파이', '오디오엔진'],
+        one: '책상 위 하이파이의 기준 — 작은 크기에서 나오는 소리가 다른 북셀프',
+        pros: '알루미늄 인클로저에 앰프가 내장돼 있고 블루투스·USB·AUX·광 입력을 모두 받아요. 오래 팔린 스테디셀러라 중고 가치도 잘 유지됩니다.',
+        cons: '40만 원대 가격이고, 서브우퍼가 없어 저음은 단단하지만 깊게 내려가진 않아요. 좌우 배치 공간이 필요합니다.',
+        fit: '음악·영상 감상용으로 책상 위 사운드를 제대로 올리고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%98%A4%EB%94%94%EC%98%A4%EC%97%94%EC%A7%84%20A2%2B%20Wireless'
+      },
+      {
+        id: 'a-edifier-mr4',
+        cat: '오디오·조명',
         name: '에디파이어 MR4 모니터 스피커',
         price: 89000,
-        priceLabel: '8~9만 원대',
-        bundle: false,
+        hot: true,
+        sets: [],
+        tags: ['스피커', '모니터스피커', '가성비', '화이트', '에디파이어'],
         one: '10만 원 이하 데스크 스피커 종결자라 불리는 화이트/블랙 스튜디오 디자인',
         pros: '전면 노브로 볼륨 조절과 헤드폰 연결이 편하고, 깔끔한 디자인 덕분에 데스크테리어 효과가 커요.',
         cons: '책상 위 좌우 공간을 꽤 차지해서 미니 책상이라면 가로폭을 먼저 확인하는 게 좋아요.',
         fit: '유튜브·음악·작업할 때 이어폰 벗고 좋은 소리로 듣고 싶은 분',
-        url: 'https://www.coupang.com/np/search?q=%EC%97%90%EB%94%94%ED%8C%8C%EC%9D%B4%EC%96%B4+MR4'
+        url: 'https://www.coupang.com/np/search?q=%EC%97%90%EB%94%94%ED%8C%8C%EC%9D%B4%EC%96%B4%20MR4'
+      },
+      {
+        id: 'a-shure-mv7plus',
+        cat: '오디오·조명',
+        name: 'Shure MV7+ USB/XLR 마이크',
+        price: 399000,
+        sets: [],
+        tags: ['마이크', 'USB', 'XLR', '다이내믹', '슈어', '회의', '방송'],
+        one: 'USB·XLR 겸용 — 회의·녹음·방송을 한 마이크로 끝내는 다이내믹 마이크',
+        pros: '자동 레벨과 노이즈 억제 기능이 내장돼 설정이 간단하고, 터치로 음소거가 됩니다. 다이내믹 캡슐이라 방 울림을 덜 타요.',
+        cons: '40만 원대 가격에 스탠드·암을 별도로 사면 예산이 더 들고, XLR로 쓰려면 오디오 인터페이스가 필요해요.',
+        fit: '재택 회의·팟캐스트·유튜브 녹음을 제대로 시작하려는 분',
+        url: 'https://www.coupang.com/np/search?q=Shure%20MV7%2B%20%EB%A7%88%EC%9D%B4%ED%81%AC'
+      },
+      {
+        id: 'a-sony-xm5',
+        cat: '오디오·조명',
+        name: '소니 WH-1000XM5 무선 헤드폰',
+        price: 449000,
+        hot: true,
+        sets: [],
+        tags: ['헤드폰', '노이즈캔슬링', '블루투스', '소니', '집중', '통화'],
+        one: '최상위 노이즈 캔슬링 — 집중이 필요한 작업의 필수품',
+        pros: '주변 소음을 확실히 줄여줘서 카페·사무실에서도 몰입이 잘 되고, 통화 품질과 멀티포인트 연결이 좋아요. 배터리도 하루 종일 넉넉합니다.',
+        cons: '40만 원대 후반의 가격이고, 헤드밴드가 얇아 오래 쓰면 정수리가 눌릴 수 있어요. 접이식이 아니라 케이스가 큽니다.',
+        fit: '시끄러운 환경에서 집중하거나 화상 통화 품질이 중요한 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%86%8C%EB%8B%88%20WH-1000XM5'
+      },
+      {
+        id: 'a-benq-halo',
+        cat: '오디오·조명',
+        name: 'BenQ ScreenBar Halo 모니터 라이트',
+        price: 219000,
+        hot: true,
+        sets: ['premium'],
+        tags: ['조명', '모니터라이트', '무선다이얼', '벤큐', '눈부심'],
+        one: '모니터 라이트의 끝 — 무선 다이얼과 후면 광까지 갖춘 3중 조명',
+        pros: '전면 조명·후면 무드광·자동 밝기 조절로 눈부심 없이 책상만 밝혀요. 무선 컨트롤러로 색온도와 밝기를 바로 바꿀 수 있습니다.',
+        cons: '20만 원대는 라이트바 중 최고가이고, 곡률이 큰 커브드 모니터에는 별도 어댑터가 필요해요.',
+        fit: '야간 작업이 많아 눈 피로와 화면 반사를 근본적으로 줄이고 싶은 분',
+        url: 'https://www.coupang.com/np/search?q=BenQ%20ScreenBar%20Halo'
+      },
+      {
+        id: 'a-xiaomi-lightbar',
+        cat: '오디오·조명',
+        name: '샤오미 미지아 모니터 라이트바',
+        price: 38000,
+        sets: ['entry'],
+        tags: ['조명', '라이트바', '가성비', '샤오미', '무선다이얼'],
+        one: '책상 자리 안 차지하고 눈부심만 싹 줄여주는 무선 다이얼 조명',
+        pros: '무선 로터리 다이얼로 밝기·색온도 조절이 직관적이고, 모니터 화면 반사가 거의 없어요.',
+        cons: '전원용 USB-A 포트가 하나 필요하며, 곡률이 큰 커브드 모니터엔 고정이 빡빡할 수 있어요.',
+        fit: '밤에 방 불 끄고 모니터 작업하거나 좁은 책상에 스탠드 둘 자리가 없는 분',
+        url: 'https://www.coupang.com/np/search?q=%EC%83%A4%EC%98%A4%EB%AF%B8%20%EB%AA%A8%EB%8B%88%ED%84%B0%20%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%B0%94'
       }
     ];
 
     let activeCat = '전체';
-    let onlyBundle = false;
+    let activeSet = null;
+    let sortMode = 'pick';
     const grid = document.getElementById('grid');
     const searchInput = document.getElementById('searchInput');
     const budgetSelect = document.getElementById('budgetSelect');
-    const bundleBtn = document.getElementById('bundleBtn');
+    const sortSelect = document.getElementById('sortSelect');
+    const resultLine = document.getElementById('resultLine');
     const backdrop = document.getElementById('backdrop');
+
+    function won(n) {
+      return n.toLocaleString('ko-KR') + '원';
+    }
+
+    function findBySet(setKey) {
+      return SETS[setKey].ids.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
+    }
+
+    function fillSetSums() {
+      document.querySelectorAll('.set-sum').forEach(el => {
+        const key = el.dataset.sum;
+        const total = findBySet(key).reduce((a, it) => a + it.price, 0);
+        el.textContent = Math.round(total / 10000) + '만 원대';
+      });
+    }
 
     function isSaved(id) {
       return localStorage.getItem('pick_' + id) === '1';
@@ -643,10 +999,19 @@
 
     function iconSvg(cat) {
       const common = 'width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+      if (cat === '모니터·암') return `<svg ${common}><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`;
       if (cat === '키보드·마우스') return `<svg ${common}><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>`;
-      if (cat === '충전·허브') return `<svg ${common}><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>`;
-      if (cat === '조명·거치대') return `<svg ${common}><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>`;
-      return `<svg ${common}><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="7" r="1.2"/></svg>`;
+      if (cat === '체어·데스크') return `<svg ${common}><path d="M3 9h18M6 9v11M18 9v11M9 9v4h6V9"/></svg>`;
+      if (cat === '독·충전') return `<svg ${common}><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>`;
+      return `<svg ${common}><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="15" r="4"/><circle cx="12" cy="7" r="1.2"/></svg>`;
+    }
+
+    function chipsHtml(item) {
+      let out = '';
+      if (item.hot) out += '<span class="chip hot">🔥 인기</span>';
+      if (item.sets && item.sets.includes('premium')) out += '<span class="chip premium">🏆 프리미엄 셋업</span>';
+      if (item.sets && item.sets.includes('entry')) out += '<span class="chip entry">⚡ 입문 셋업</span>';
+      return out ? `<div class="chips">${out}</div>` : '';
     }
 
     function showToast(msg) {
@@ -660,7 +1025,8 @@
     function openSheet(item) {
       document.getElementById('sheetCat').textContent = item.cat;
       document.getElementById('sheetTitle').textContent = item.name;
-      document.getElementById('sheetPrice').innerHTML = `${item.priceLabel}<small>참고 시세</small>`;
+      document.getElementById('sheetPrice').innerHTML = `${won(item.price)}<small>참고 시세</small>`;
+      document.getElementById('sheetChips').innerHTML = chipsHtml(item);
       document.getElementById('sheetSummary').textContent = item.one;
       document.getElementById('sheetPros').textContent = item.pros;
       document.getElementById('sheetCons').textContent = item.cons;
@@ -669,23 +1035,38 @@
       backdrop.classList.add('open');
     }
 
+    function pricePass(p) {
+      const v = budgetSelect.value;
+      if (v === 'all') return true;
+      if (v === 'under10') return p <= 100000;
+      if (v === '10to30') return p > 100000 && p <= 300000;
+      if (v === 'over30') return p > 300000;
+      return true;
+    }
+
     function render() {
       const q = searchInput.value.trim().toLowerCase();
-      const maxPrice = budgetSelect.value === 'all' ? Infinity : Number(budgetSelect.value);
+      const setIds = activeSet ? SETS[activeSet].ids : null;
 
-      const list = ITEMS.filter(item => {
-        if (onlyBundle && !item.bundle) return false;
+      let list = ITEMS.filter(item => {
+        if (setIds && !setIds.includes(item.id)) return false;
         if (activeCat === '찜한 목록' && !isSaved(item.id)) return false;
         if (activeCat !== '전체' && activeCat !== '찜한 목록' && item.cat !== activeCat) return false;
-        if (item.price > maxPrice) return false;
+        if (!pricePass(item.price)) return false;
         if (q) {
-          const hay = (item.name + ' ' + item.one + ' ' + item.pros + ' ' + item.cat).toLowerCase();
+          const hay = [item.name, item.one, item.pros, item.cons, item.cat, (item.tags || []).join(' ')].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
+      if (sortMode === 'priceDesc') list = list.slice().sort((a, b) => b.price - a.price);
+      if (sortMode === 'priceAsc') list = list.slice().sort((a, b) => a.price - b.price);
+
       grid.innerHTML = '';
+      const setLabel = activeSet ? SETS[activeSet].label + ' · ' : '';
+      resultLine.textContent = `${setLabel}${list.length}개 제품 · ${activeCat === '찜한 목록' ? '찜한 목록' : activeCat}${budgetSelect.value === 'all' ? '' : ' · ' + budgetSelect.options[budgetSelect.selectedIndex].text}`;
+
       if (!list.length) {
         grid.innerHTML = '<div class="empty">조건에 맞는 제품이 없어요. 필터를 조금 풀어볼까요?</div>';
         return;
@@ -701,12 +1082,13 @@
             <button class="save-btn ${saved ? 'saved' : ''}">${saved ? '★ 찜함' : '☆ 찜하기'}</button>
           </div>
           <div>
-            <div class="cat-tag">${item.cat}${item.bundle ? ' · 입문조합' : ''}</div>
+            <div class="cat-tag">${item.cat}</div>
+            ${chipsHtml(item)}
             <h3 class="item-name">${item.name}</h3>
           </div>
           <p class="item-one">${item.one}</p>
           <div class="card-foot">
-            <span class="price">${item.priceLabel}<small>참고 시세</small></span>
+            <span class="price">${won(item.price)}<small>참고 시세</small></span>
             <span class="detail-hint">장단점 보기 →</span>
           </div>
         `;
@@ -716,34 +1098,46 @@
       });
     }
 
+    function clearSets() {
+      activeSet = null;
+      document.querySelectorAll('.bundle-btn').forEach(b => b.classList.remove('active'));
+    }
+
     document.getElementById('tabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.tab');
       if (!btn) return;
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
       activeCat = btn.dataset.cat;
-      onlyBundle = false;
-      bundleBtn.textContent = '조합만 모아보기';
+      clearSets();
       render();
     });
 
-    bundleBtn.addEventListener('click', () => {
-      onlyBundle = !onlyBundle;
-      bundleBtn.textContent = onlyBundle ? '전체 보기' : '조합만 모아보기';
-      if (onlyBundle) {
-        activeCat = '전체';
-        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.cat === '전체'));
-      }
-      render();
+    document.querySelectorAll('.bundle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.set;
+        const nextSet = activeSet === key ? null : key;
+        clearSets();
+        if (nextSet) {
+          activeSet = nextSet;
+          btn.classList.add('active');
+          activeCat = '전체';
+          document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.cat === '전체'));
+        }
+        render();
+      });
     });
 
     searchInput.addEventListener('input', render);
     budgetSelect.addEventListener('change', render);
+    sortSelect.addEventListener('change', () => { sortMode = sortSelect.value; render(); });
     document.getElementById('closeSheet').addEventListener('click', () => backdrop.classList.remove('open'));
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) backdrop.classList.remove('open');
     });
 
+    document.getElementById('countNote').textContent = `고가·베스트셀러 ${ITEMS.length}종 큐레이션`;
+    fillSetSums();
     render();
   </script>
 </body>
