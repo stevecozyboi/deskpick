@@ -48,7 +48,7 @@ window.DESKPICK_MONETIZE = {
   adPreference: "adsense",
 
   /* ── 3. 아마존 어소시에이츠 ──────────────────────────────────────────── */
-  amazonTag: "",                     // 예: "deskpick-20"
+  amazonTag: "deskpickkr-20",        // 아마존 어소시에이츠 어소시에이트 ID
   amazonDomain: "www.amazon.com",    // 미국: www.amazon.com / 일본: www.amazon.co.jp
   amazonQuery: "desk setup accessories",  // 기본 검색어(페이지에 전용 버튼이 있으면 그 검색어 사용)
 
@@ -200,13 +200,14 @@ window.DESKPICK_MONETIZE = {
     if (!amazonTag && !temu) return;
     var host = document.querySelector("[data-partner-block]");
     if (!host) return;
-    /* 페이지에 정적으로 심어 둔 테무 링크(미니앱에서는 그것만 동작)가 있으면 중복 삽입하지 않는다 */
+    /* 페이지에 정적으로 심어 둔 제휴 링크(미니앱에서는 그것만 동작)가 있으면 중복 삽입하지 않는다 */
     var staticTemu = document.querySelector('a[data-partner="temu"]');
+    var staticAmazon = document.querySelector('a[data-partner="amazon"]');
     var parts = [];
     parts.push('<b>제휴·광고 안내</b><br />');
     parts.push("이 페이지의 일부 링크는 제휴 프로그램을 통해 수수료를 받을 수 있으며, 상품 가격과 조건은 판매처 기준입니다.");
     var links = [];
-    if (amazonTag) {
+    if (amazonTag && !staticAmazon) {
       links.push('<a data-partner="amazon" href="' + escapeAttr(amazonHref()) +
         '" target="_blank" rel="sponsored nofollow noopener">아마존에서 최저가 더 보기</a>');
     }
