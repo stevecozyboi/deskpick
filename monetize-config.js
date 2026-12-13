@@ -10,6 +10,7 @@
    │ 2) adfitUnitId    : 카카오 애드핏 광고단위 ID ("DAN-...")                │
    │ 3) amazonTag      : 아마존 어소시에이츠 추적 ID (예: "deskpick-20")      │
    │ 4) temuInviteUrl  : 테무 어필리에이트 초대/공유 링크 (https://temu.to/…) │
+   │    temuCode       : 테무 제휴 코드 (링크 옆에 함께 노출)                 │
    └────────────────────────────────────────────────────────────────────────┘
 
    · 애드센스와 애드핏을 둘 다 넣으면 adPreference 값("adsense" | "adfit")을
@@ -52,7 +53,8 @@ window.DESKPICK_MONETIZE = {
   amazonQuery: "desk setup accessories",  // 기본 검색어(페이지에 전용 버튼이 있으면 그 검색어 사용)
 
   /* ── 4. 테무 어필리에이트 ────────────────────────────────────────────── */
-  temuInviteUrl: "",                 // 예: "https://temu.to/k/abcd1234"
+  temuInviteUrl: "https://temu.to/k/g5ggi791uev",  // 신규 앱·재설치 30% 할인 링크
+  temuCode: "rfb093853",             // 제휴 코드 (앱에서 코드 검색·입력용)
 
   /* ── 5. 협찬·광고 문의 (항상 노출) ───────────────────────────────────── */
   contactEmail: "steve070304@gmail.com",
@@ -79,6 +81,8 @@ window.DESKPICK_MONETIZE = {
   var amazonTag = TAG_RE.test(t) ? t : "";
   var temu = (typeof cfg.temuInviteUrl === "string" ? cfg.temuInviteUrl : "").trim();
   if (!/^https:\/\//i.test(temu)) temu = "";
+  var temuCode = (typeof cfg.temuCode === "string" ? cfg.temuCode : "").trim();
+  if (!/^[A-Za-z0-9]{4,20}$/.test(temuCode)) temuCode = "";
   var email = EMAIL_RE.test(String(cfg.contactEmail || "")) ? cfg.contactEmail : "steve070304@gmail.com";
   var slots = cfg.adsenseSlots && typeof cfg.adsenseSlots === "object" ? cfg.adsenseSlots : {};
 
@@ -90,6 +94,7 @@ window.DESKPICK_MONETIZE = {
     adfit: useAdfit ? adfitUnit : false,
     amazon: amazonTag || false,
     temu: temu || false,
+    temuCode: temuCode || false,
     contact: email
   };
 
@@ -132,7 +137,11 @@ window.DESKPICK_MONETIZE = {
       ".dp-contact a{color:var(--accent,#2563eb);font-weight:700;text-decoration:none}",
       ".dp-contact .dp-tag{font-family:var(--mono,ui-monospace,monospace);font-size:9.5px;letter-spacing:.14em;",
       "font-weight:700;color:var(--amber,#b45309);background:var(--amber-soft,rgba(217,119,6,.13));",
-      "padding:3px 7px;border-radius:999px}"
+      "padding:3px 7px;border-radius:999px}",
+      ".dp-partner .dp-temu-code{margin-top:8px;font-size:12px;color:var(--muted,#68665f)}",
+      ".dp-partner .dp-temu-code code{font-family:var(--mono,ui-monospace,monospace);font-size:12px;",
+      "font-weight:700;color:var(--text,#161615);background:var(--surface-2,#f4f2ec);",
+      "border:1px solid var(--line,#dfdcd3);border-radius:6px;padding:2px 6px}"
     ].join("");
     var st = document.createElement("style");
     st.id = "dp-monetize-css";
@@ -191,6 +200,8 @@ window.DESKPICK_MONETIZE = {
     if (!amazonTag && !temu) return;
     var host = document.querySelector("[data-partner-block]");
     if (!host) return;
+    /* 페이지에 정적으로 심어 둔 테무 링크(미니앱에서는 그것만 동작)가 있으면 중복 삽입하지 않는다 */
+    var staticTemu = document.querySelector('a[data-partner="temu"]');
     var parts = [];
     parts.push('<b>제휴·광고 안내</b><br />');
     parts.push("이 페이지의 일부 링크는 제휴 프로그램을 통해 수수료를 받을 수 있으며, 상품 가격과 조건은 판매처 기준입니다.");
@@ -199,7 +210,7 @@ window.DESKPICK_MONETIZE = {
       links.push('<a data-partner="amazon" href="' + escapeAttr(amazonHref()) +
         '" target="_blank" rel="sponsored nofollow noopener">아마존에서 최저가 더 보기</a>');
     }
-    if (temu) {
+    if (temu && !staticTemu) {
       links.push('<a data-partner="temu" href="' + escapeAttr(temu) +
         '" target="_blank" rel="sponsored nofollow noopener">테무 할인 링크 보기</a>');
     }
@@ -207,6 +218,10 @@ window.DESKPICK_MONETIZE = {
       '?subject=' + encodeURIComponent("DESKPICK 광고·제휴·협찬 문의") + '">' +
       escapeHtml(cfg.contactLabel || "광고·제휴·협찬 문의") + "</a>");
     parts.push('<div class="dp-links">' + links.join("") + "</div>");
+    if (temuCode && !staticTemu) {
+      parts.push('<div class="dp-temu-code">테무 제휴 코드 <code>' + escapeHtml(temuCode) +
+        "</code> — Temu 앱에서 이 코드를 입력하거나 위 링크를 눌러 30% 할인을 받으세요." + "</div>");
+    }
     host.innerHTML = parts.join("");
     host.hidden = false;
 
