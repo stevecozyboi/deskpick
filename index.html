@@ -213,7 +213,23 @@
     .result-line b { color: var(--text); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 11px; align-items: stretch; }
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr 1fr; gap: 8px; } }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .hero { padding: 15px 14px; }
+      .hero h1 { font-size: 21px; }
+      .pstats { gap: 6px; }
+      .pstat { flex: 1 1 0; min-width: 0; padding: 7px 9px; gap: 4px; }
+      .pstat b { font-size: 14px; }
+      .pstat span { font-size: 10.5px; }
+      .pstat .dot { width: 6px; height: 6px; }
+      .toolstrip { display: none; }
+      .disc { font-size: 10.5px; line-height: 1.55; }
+      .pltabs { padding-bottom: 0; }
+      .pt { font-size: 12.5px; padding: 7px 11px; }
+      .budget-select, .sel { font-size: 12.5px; }
+      .shortcuts { padding: 12px; }
+      .pager button { min-width: 30px; height: 30px; font-size: 12px; }
+    }
 
     .pcard {
       position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
