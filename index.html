@@ -629,6 +629,8 @@
       document.querySelectorAll('.cat').forEach(function (b) { b.classList.toggle('on', b.dataset.cat === state.cat); });
       load().then(function () {
         paintCounts();
+        buildCats();
+        document.querySelectorAll('.cat').forEach(function (b) { b.classList.toggle('on', b.dataset.cat === state.cat); });
         render();
       }).catch(function (err) {
         grid.innerHTML = '<div class="empty">카탈로그 데이터를 불러오지 못했어요.<br />' +
