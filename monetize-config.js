@@ -26,7 +26,7 @@ window.DESKPICK_MONETIZE = {
   enabled: true,
 
   /* ── 1. Google AdSense ───────────────────────────────────────────────── */
-  adsenseClient: "",                 // 예: "ca-pub-1234567890123456"
+  adsenseClient: "ca-pub-7370265463415716",  // 구글 애드센스 게시자 ID (2026-12-14 가입)
   adsenseSlots: {                    // 선택: 슬롯별 광고단위 ID (비우면 자동 광고)
     // "index-bottom": "1234567890",
     // "calc-rect":    "1234567890",

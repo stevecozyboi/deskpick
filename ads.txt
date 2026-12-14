@@ -7,8 +7,8 @@
 # 적용 확인: https://stevecozyboi.github.io/deskpick/ads.txt
 # ============================================================================
 
-# Google AdSense (애드센스 승인 후 주석 해제 + pub ID 입력)
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Google AdSense (게시자 ID pub-7370265463415716)
+google.com, pub-7370265463415716, DIRECT, f08c47fec0942fa0
 
 # 참고: 애드핏(카카오)·아마존 어소시에이츠·테무 어필리에이트는 ads.txt 표준
 # 라인을 쓰지 않습니다. ads.txt는 애드센스(구글) 전용으로 두면 됩니다.
